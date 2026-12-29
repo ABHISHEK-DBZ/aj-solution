@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #0B0B0B;
+  --secondary: #F2F0EA;
+  --accent: #C8FF3D;
+  --muted: #8E8E8E;
+  --muted-on-light: #52524C;
+  --surface: #141412;
+  --border: #22221F;
+  --graphite: #121210;
+  --neutral-warm: #EAE8E1;
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-on-light: var(--muted-on-light);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-graphite: var(--graphite);
+  --color-neutral-warm: var(--neutral-warm);
+  --font-sans: var(--font-inter-tight), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  background-color: #0B0B0B;
+  color: #F2F0EA;
+  font-family: var(--font-inter-tight), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  scroll-behavior: smooth;
+  caret-color: #C8FF3D;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-inter-tight), -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #0B0B0B;
+  color: #F2F0EA;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid #C8FF3D;
+  outline-offset: 3px;
+}
+
+/* Tactile press feedback (Emil / Apple design eng) */
+button:not(:disabled),
+a[role="button"] {
+  transition-timing-function: var(--ease-out-expo);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/* Strict Editorial Typography Scales */
+.type-hero {
+  font-size: clamp(50px, 10.6vw, 178px);
+  line-height: 0.87;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.type-section-title {
+  font-size: clamp(44px, 7.6vw, 132px);
+  line-height: 0.9;
+  letter-spacing: -0.038em;
+  font-weight: 600;
+}
+
+.type-project-title {
+  font-size: clamp(42px, 6vw, 112px);
+  line-height: 0.92;
+  letter-spacing: -0.036em;
+  font-weight: 600;
+}
+
+.type-body {
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.62;
+  font-weight: 400;
+}
+
+.type-meta {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Swiss Editorial Stroke Typography */
+.stroke-text {
+  -webkit-text-stroke: 2px var(--stroke-color, #0B0B0B);
+  color: transparent;
+  transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stroke-text:hover {
+  color: var(--stroke-color, #0B0B0B);
+}
+
+/* Lenis smooth scrolling rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Restrained Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A26;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C8FF3D;
+}
+
+/* Subtle Film Noise Texture */
+.editorial-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Marquee infinite ticker */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Smooth height accordion reveal for archive rows */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Architectural Hairline Borders */
+.border-hairline {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.border-hairline-dark {
+  border: 1px solid rgba(11, 11, 11, 0.12);
+}
+
+/* Selection Color */
+::selection {
+  background-color: #C8FF3D;
+  color: #0B0B0B;
+}
